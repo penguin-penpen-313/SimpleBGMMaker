@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かんたんBGMメーカー</title>
+<meta name="description" content="音楽の知識がなくても、選んでボタンを押すだけでオリジナルのBGMやジングルが作れるブラウザツール。WAV・MP3・MIDIで書き出せます。">
+<meta property="og:title" content="かんたんBGMメーカー">
+<meta property="og:description" content="選んでボタンを押すだけで、オリジナルのBGMやジングルが作れます。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5b4cf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4cf0'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=0.4">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">♪</span>
+    <div>
+      <h1>かんたんBGMメーカー</h1>
+      <p>音楽の知識がなくても大丈夫。選んでボタンを押すだけで、オリジナルのBGMやジングルが作れます。</p>
+    </div>
+    <div class="meta-top">
+      <span class="ver" id="app-version" title="バージョン">v0.4</span>
+      <span class="credit">Produced by ぺんぐいん(Penpen)</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="col-settings">
+    <section class="card" id="sec-kind">
+      <h2><span class="num">1</span>なにを作る？</h2>
+      <div class="seg" role="radiogroup" aria-label="作るもの">
+        <button type="button" class="seg-btn" data-kind="bgm" role="radio">🎼 BGM<small>背景に流す音楽</small></button>
+        <button type="button" class="seg-btn" data-kind="jingle" role="radio">✨ ジングル<small>数秒の短い音楽</small></button>
+      </div>
+    </section>
+
+    <section class="card" id="sec-mood">
+      <h2><span class="num">2</span><span id="mood-heading">雰囲気をえらぶ</span></h2>
+      <div class="moods" id="mood-cards" role="radiogroup" aria-labelledby="mood-heading"></div>
+    </section>
+
+    <section class="card" id="sec-settings">
+      <h2><span class="num">3</span>曲の設定</h2>
+
+      <div class="field">
+        <div class="field-head"><label for="tempo">テンポ（速さ）</label><output id="tempo-out"></output></div>
+        <div class="range-row"><span class="range-lbl">ゆっくり</span><input type="range" id="tempo" min="50" max="200" step="1"><span class="range-lbl">はやい</span></div>
+        <button type="button" class="link-btn" id="tempo-reset">おすすめの速さに戻す</button>
+      </div>
+
+      <div class="field jingle-only">
+        <div class="field-head"><label class="check inline"><input type="checkbox" id="jlen-on"> 長さを指定する</label><output id="jlen-out"></output></div>
+        <input type="range" id="jlen" min="1.5" max="15" step="0.5" aria-label="ジングルの長さ（秒）">
+        <p class="hint">指定しないときは、ジングルに合った自然な長さになります。長くすると前に盛り上げる部分がつき、短くすると最後の音を短くまとめます。</p>
+      </div>
+
+      <div class="field bgm-only">
+        <div class="field-head"><label for="length">長さ</label><output id="length-out"></output></div>
+        <input type="range" id="length" min="15" max="180" step="5">
+        <p class="hint">小節の区切りに合わせて作るので、実際の長さは少し前後します。</p>
+      </div>
+
+      <div class="field bgm-only">
+        <div class="field-head"><span class="label">終わり方</span></div>
+        <div class="choices three" role="radiogroup" aria-label="終わり方">
+          <label class="choice"><input type="radio" name="end" value="loop"><span><b>🔁 ループ</b><small>最後と最初が自然につながる。ゲームや配信の背景に</small></span></label>
+          <label class="choice"><input type="radio" name="end" value="fade"><span><b>🌅 フェードアウト</b><small>だんだん小さくなって終わる</small></span></label>
+          <label class="choice"><input type="radio" name="end" value="ending"><span><b>🎬 しっかり終わる</b><small>最後にエンディングをつける</small></span></label>
+        </div>
+      </div>
+
+      <div class="field bgm-only" id="fade-field">
+        <div class="field-head"><label for="fade">フェードアウトの長さ</label><output id="fade-out"></output></div>
+        <input type="range" id="fade" min="2" max="12" step="1">
+      </div>
+
+      <div class="field bgm-only">
+        <label class="check"><input type="checkbox" id="intro"> イントロ（前奏）をつける</label>
+        <p class="hint" id="intro-hint">ループのときは曲全体がくり返すので、イントロはつきません。</p>
+      </div>
+
+      <details class="field more">
+        <summary>こだわり設定</summary>
+        <div class="field">
+          <label for="key">曲の高さ（キー）</label>
+          <select id="key"></select>
+          <p class="hint">「おまかせ」なら雰囲気に合う高さを自動で選びます。</p>
+        </div>
+        <div class="field">
+          <label for="sr">サンプリングレート</label>
+          <select id="sr">
+            <option value="44100">44.1kHz（標準）</option>
+            <option value="48000">48kHz（動画向け）</option>
+          </select>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="sec-inst">
+      <h2><span class="num">4</span>楽器をえらぶ</h2>
+      <div class="field">
+        <label for="inst-set">楽器セット</label>
+        <select id="inst-set"></select>
+      </div>
+      <div class="parts" id="parts"></div>
+      <p class="hint">チェックを外したパートは鳴りません。変更はすぐに曲へ反映されます。</p>
+    </section>
+  </div>
+
+  <div class="col-output">
+    <section class="card" id="sec-compose">
+      <h2><span class="num">5</span>作曲して聴く</h2>
+      <button type="button" class="btn primary big" id="btn-compose">🎲 作曲する</button>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-melody" disabled>🎤 メロディだけ作り直す</button>
+        <button type="button" class="btn" id="btn-undo" disabled>↩ ひとつ前の曲</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><div class="bar" id="progress-bar"></div></div>
+
+      <div id="player" hidden>
+        <div class="roll-wrap" id="roll-wrap" title="クリックした位置から再生します">
+          <canvas id="roll"></canvas>
+          <canvas id="roll-head"></canvas>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="transport">
+          <button type="button" class="btn primary" id="btn-play">▶ 再生</button>
+          <button type="button" class="btn" id="btn-restart" title="曲の最初から再生します">⏮ 最初から</button>
+          <button type="button" class="btn" id="btn-seam">🔁 つなぎ目を確認</button>
+          <label class="check"><input type="checkbox" id="loop-play"> くり返し再生</label>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <dl class="info" id="info"></dl>
+        <div class="seed-row">
+          <label for="seed-input">曲番号</label>
+          <input id="seed-input" inputmode="numeric" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn small" id="btn-seed">この番号で作る</button>
+        </div>
+        <p class="hint">同じ設定と曲番号なら、いつでも同じ曲を作り直せます。気に入った曲は番号をメモしておきましょう。</p>
+      </div>
+    </section>
+
+    <section class="card" id="sec-export">
+      <h2><span class="num">6</span>ファイルに書き出す</h2>
+      <div class="choices three" role="radiogroup" aria-label="ファイル形式">
+        <label class="choice"><input type="radio" name="fmt" value="wav"><span><b>WAV</b><small>高音質。ループ素材はこちらがおすすめ</small></span></label>
+        <label class="choice"><input type="radio" name="fmt" value="mp3"><span><b>MP3</b><small>ファイルが小さい。共有や動画に</small></span></label>
+        <label class="choice"><input type="radio" name="fmt" value="mid"><span><b>MIDI</b><small>楽器ごとの演奏データ。DAWソフトで編集したい人向け</small></span></label>
+      </div>
+      <div class="field" id="mp3-q">
+        <label for="kbps">MP3の音質</label>
+        <select id="kbps">
+          <option value="128">128kbps（軽い）</option>
+          <option value="192">192kbps（標準）</option>
+          <option value="320">320kbps（高音質）</option>
+        </select>
+      </div>
+      <div class="field" id="wav-q">
+        <label for="bits">WAVのビット数</label>
+        <select id="bits">
+          <option value="16">16bit（標準）</option>
+          <option value="24">24bit（編集向け）</option>
+        </select>
+      </div>
+      <p class="warn" id="mp3-loop-warn" hidden>MP3は仕組み上、先頭と末尾にごく短い無音が入るため、ループ再生するとつなぎ目でわずかに途切れることがあります。ゲームなどのループ素材にはWAVがおすすめです。</p>
+      <p class="hint" id="midi-note" hidden>音ではなく「どの高さの音を・いつ・どのくらいの強さで鳴らすか」のデータです。Cubase などのDAWに読み込むと、鳴らしているパートごとに別々のトラックになります。音色はDAW側で好きな音源を選んでください（テンポ・キー・曲の区切りも入っています）。</p>
+      <div class="field">
+        <label for="fname">ファイル名</label>
+        <input id="fname" type="text" spellcheck="false">
+      </div>
+      <button type="button" class="btn primary" id="btn-export" disabled>⬇ ダウンロード</button>
+      <div class="status" id="export-status" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<section class="card note" id="sec-rights">
+  <h2>著作権について</h2>
+  <ul>
+    <li><b>音はすべてその場で合成：</b>楽器の音はプログラムで一から作っています。既存の録音やサンプル音源は使っていません。</li>
+    <li><b>メロディは毎回自動で新しく作曲：</b>「曲番号」（ランダムな数）と、音階やコード進行の型といった誰でも使える一般的な音楽のルールから組み立てます。既存の曲のメロディや伴奏のデータは入っておらず、それらをまねする仕組みもありません。</li>
+    <li><b>使い道：</b>作った曲は、ゲーム・動画・配信・発表などに自由に使えます。</li>
+    <li><b>念のため：</b>数音程度の短いフレーズが偶然どこかの曲に似ることは、人が作曲する場合と同じく完全には避けられません。商用作品などの大切な場面で使うときは、一度聴いて有名な曲に似ていないか確かめると安心です。</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <p class="foot-credit">かんたんBGMメーカー <span id="foot-version">v0.4</span> — Produced by ぺんぐいん(Penpen)</p>
+  MP3の書き出しには <a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener">lamejs</a>（<a href="https://lame.sourceforge.io/" target="_blank" rel="noopener">LAME</a> のJavaScript版, LGPL-3.0）を使用しています。
+</footer>
+
+<script src="js/rng.js?v=0.4"></script>
+<script src="js/theory.js?v=0.4"></script>
+<script src="js/instruments.js?v=0.4"></script>
+<script src="js/presets.js?v=0.4"></script>
+<script src="js/composer.js?v=0.4"></script>
+<script src="js/renderer.js?v=0.4"></script>
+<script src="js/exporter.js?v=0.4"></script>
+<script src="js/midi.js?v=0.4"></script>
+<script src="js/app.js?v=0.4"></script>
+</body>
+</html>
