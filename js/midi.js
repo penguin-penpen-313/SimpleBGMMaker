@@ -119,7 +119,9 @@
     // キー：五度圏での位置（♯の数、♭はマイナス）
     const sf = (((song.key + (song.minor ? 3 : 0)) * 7) % 12 + 12) % 12;
     C.meta(0, 0x59, [(sf > 6 ? sf - 12 : sf) & 0xff, song.minor ? 1 : 0]);
-    if (song.sections) for (const s of song.sections) C.text(s.startBeat * PPQ, 0x06, s.label);
+    // 曲の区切り（MIDI の文字は英数字だけなので、日本語の名前は英語にする）
+    const SEC_EN = { 'イントロ': 'Intro', 'エンディング': 'Ending' };
+    if (song.sections) for (const s of song.sections) C.text(s.startBeat * PPQ, 0x06, song.kind === 'jingle' ? 'Jingle' : SEC_EN[s.label] || ascii(s.label) || 'Section');
     if (song.loopBeats) C.text(endTick, 0x06, 'Loop End');
     if (opts.credit) C.text(0, 0x01, opts.credit);
     tracks.push(C);

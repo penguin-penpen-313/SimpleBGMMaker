@@ -5,23 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>利用規約 - かんたんBGMメーカー</title>
 <meta name="theme-color" content="#5b4cf0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4cf0'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=0.5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4cf0'/%3E%3Cpath d='M24 44V20l20-5v24' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='44' r='6' fill='white'/%3E%3Ccircle cx='39' cy='39' r='6' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=0.6">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="logo" aria-hidden="true">♪</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34"><path d="M24 44V20l20-5v24" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="44" r="6.5" fill="currentColor"/><circle cx="39" cy="39" r="6.5" fill="currentColor"/></svg></span>
     <div>
       <h1>かんたんBGMメーカー 利用規約</h1>
       <p>以下の規約に同意した方のみご利用ください。</p>
     </div>
     <div class="meta-top">
-      <span class="ver" title="バージョン">v0.5</span>
+      <span class="ver" title="バージョン">v0.6</span>
       <span class="credit">Produced by ぺんぐいん(Penpen)</span>
     </div>
   </div>
 </header>
+<p class="lang-note" id="lang-note" lang="en" hidden>The Terms of Use are currently available in Japanese only.</p>
 
 <main class="terms">
   <p class="terms-back"><a href="index.html">← かんたんBGMメーカーに戻る</a></p>
@@ -81,7 +82,11 @@
 </main>
 
 <footer class="foot">
-  <p class="foot-credit">かんたんBGMメーカー v0.5 — Produced by ぺんぐいん(Penpen)</p>
+  <p class="foot-credit">かんたんBGMメーカー v0.6 — Produced by ぺんぐいん(Penpen)</p>
 </footer>
+<script>
+  // ツールで英語を選んでいる人には、この規約が日本語のみであることを英語で知らせる
+  try { if (localStorage.getItem('bgm-maker.lang') === 'en') document.getElementById('lang-note').hidden = false; } catch (e) {}
+</script>
 </body>
 </html>

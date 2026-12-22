@@ -70,10 +70,10 @@
     lamePromise = new Promise((resolve, reject) => {
       const s = document.createElement('script');
       s.src = 'vendor/lamejs/lame.min.js';
-      s.onload = () => (G.lamejs ? resolve(G.lamejs) : reject(new Error('MP3エンコーダを初期化できませんでした')));
+      s.onload = () => (G.lamejs ? resolve(G.lamejs) : reject(new Error((BGM.tr || ((a) => a))('MP3エンコーダを初期化できませんでした', 'Could not initialize the MP3 encoder'))));
       s.onerror = () => {
         lamePromise = null;
-        reject(new Error('MP3エンコーダ（vendor/lamejs/lame.min.js）を読み込めませんでした'));
+        reject(new Error((BGM.tr || ((a) => a))('MP3エンコーダ（vendor/lamejs/lame.min.js）を読み込めませんでした', 'Could not load the MP3 encoder (vendor/lamejs/lame.min.js)')));
       };
       document.head.appendChild(s);
     });
