@@ -213,3 +213,18 @@ details.more[open] summary { margin-bottom: 14px; }
 }
 #sec-export .choices { margin-bottom: 14px; }
 @media (min-width: 641px) { #sec-export .choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- 利用規約 */
+.terms-link { margin: 12px 0 0; font-weight: 600; }
+.terms-link a, .foot-links a { color: var(--primary); font-weight: 700; }
+.foot-links { margin: 0 0 6px; font-size: 14px; }
+.terms { max-width: 820px; margin: 20px auto; padding: 0 16px; }
+.terms-back { margin: 8px 0 14px; }
+.terms-back a { color: var(--primary); font-weight: 600; }
+.terms-body h2 { font-size: 17px; margin: 22px 0 6px; }
+.terms-body h2:first-child { margin-top: 0; }
+.terms-body p, .terms-body ul { margin: 0; }
+.terms-body ul { padding-left: 1.3em; }
+.terms-author { margin-top: 16px; }
+.terms-author a { color: var(--primary); font-weight: 700; }
+.terms-body a { color: var(--primary); font-weight: 600; }
